@@ -31,7 +31,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = Field(default=30)
     
     # CORS
-    CORS_ORIGINS: List[str] = Field(default=["http://localhost:3000", "http://localhost:5173", "https://api.integraite.com", "https://integraite.com", "https://www.integraite.com"])
+    CORS_ORIGINS: List[str] = Field(default=["http://localhost:3000", "http://localhost:5173", "https://api.integraite.com", "http://localhost:8000", "https://www.integraite.com"])
     
     # External APIs
     STRIPE_SECRET_KEY: Optional[str] = Field(default=None)
@@ -60,6 +60,16 @@ class Settings(BaseSettings):
     MAX_AGENTS_FREE_PLAN: int = Field(default=5)
     MAX_AGENTS_TEAM_PLAN: int = Field(default=50)
 
-
+       # Add these:
+    SERVICENOW_INSTANCE_URL: str
+    SERVICENOW_USERNAME: str
+    SERVICENOW_PASSWORD: str
+    OPENAI_API_KEY: str
+    SSH_PRIVATE_KEY_PATH: str
+    SSH_USERNAME: str
+    SSH_PORT: int
+    SSH_TIMEOUT: int
+    ENABLE_REAL_SSH: bool
+    
 # Global settings instance
 settings = Settings()
