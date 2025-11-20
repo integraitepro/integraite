@@ -124,7 +124,11 @@ DEBUG=false
 SECRET_KEY=$(openssl rand -hex 32)
 JWT_SECRET_KEY=$(openssl rand -hex 32)
 DATABASE_URL=sqlite+aiosqlite:///./data/integraite.db
+<<<<<<< HEAD
 CORS_ORIGINS=["http://localhost:8000", "https://api.integraite.com", "https://www.integraite.com"]
+=======
+CORS_ORIGINS=["https://integraite.pro", "https://api.integraite.pro", "https://www.integraite.pro"]
+>>>>>>> 9e65e9f2346a2a867c002daad6ec6697b1ed0a0f
 EOL
     fi
     echo "⚠️  Please review and update .env file with your configuration"

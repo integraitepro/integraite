@@ -100,13 +100,13 @@ function App() {
             <Route
               path="/app/incidents"
               element={
-                //<AuthGuard>
-                <IncidentsDummyPage />
-                //</AuthGuard>
+                <AuthGuard>
+                  <IncidentsPage />
+                </AuthGuard>
               }
             />
             <Route
-              path="/app/incidents/:id"
+              path="/app/incident/:id"
               element={
                 <AuthGuard>
                   <IncidentDetailPage />

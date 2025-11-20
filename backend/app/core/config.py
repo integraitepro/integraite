@@ -31,7 +31,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = Field(default=30)
     
     # CORS
-    CORS_ORIGINS: List[str] = Field(default=["http://localhost:3000", "http://localhost:5173", "https://api.integraite.com", "http://localhost:8000", "https://www.integraite.com"])
+    CORS_ORIGINS: List[str] = Field(default=["http://localhost:3000", "http://localhost:5173", "https://api.integraite.com", "https://integraite.com", "https://www.integraite.com"])
     
     # External APIs
     STRIPE_SECRET_KEY: Optional[str] = Field(default=None)
@@ -70,6 +70,8 @@ class Settings(BaseSettings):
     SSH_PORT: int
     SSH_TIMEOUT: int
     ENABLE_REAL_SSH: bool
+
+    
     
 # Global settings instance
 settings = Settings()

@@ -1,0 +1,155 @@
+[1mdiff --cc backend/app/core/config.py[m
+[1mindex 80dc00f,ee1ea6d..0000000[m
+[1m--- a/backend/app/core/config.py[m
+[1m+++ b/backend/app/core/config.py[m
+[36m@@@ -31,7 -31,7 +31,7 @@@[m [mclass Settings(BaseSettings)[m
+      ACCESS_TOKEN_EXPIRE_MINUTES: int = Field(default=30)[m
+      [m
+      # CORS[m
+[31m-     CORS_ORIGINS: List[str] = Field(default=["http://localhost:3000", "http://localhost:5173", "https://api.integraite.com", "http://localhost:8000", "https://www.integraite.com"])[m
+[31m -    CORS_ORIGINS: List[str] = Field(default=["http://localhost:3000", "http://localhost:5173", "https://api.integraite.pro", "https://integraite.pro", "https://www.integraite.pro"])[m
+[32m++    CORS_ORIGINS: List[str] = Field(default=["http://localhost:3000", "http://localhost:5173", "https://api.integraite.com","https://api.integraite.pro", "https://integraite.com", "https://www.integraite.com"])[m
+      [m
+      # External APIs[m
+      STRIPE_SECRET_KEY: Optional[str] = Field(default=None)[m
+[36m@@@ -59,17 -75,17 +59,19 @@@[m
+      DEFAULT_ORGANIZATION_PLAN: str = Field(default="free")[m
+      MAX_AGENTS_FREE_PLAN: int = Field(default=5)[m
+      MAX_AGENTS_TEAM_PLAN: int = Field(default=50)[m
+[31m -    [m
+[31m -    # ServiceNow Integration (additional fields from .env)[m
+[31m -    # Note: Core ServiceNow fields are already defined above[m
+[31m -    [m
+[31m -    # Additional settings that might be defined in environment[m
+[31m -    JWT_SECRET_KEY: Optional[str] = Field(default=None)[m
+[31m -    JWT_ALGORITHM: str = Field(default="HS256")[m
+[31m -    LOG_LEVEL: str = Field(default="INFO")[m
+[31m -    RATE_LIMIT_ENABLED: bool = Field(default=True)[m
+[31m -    RATE_LIMIT_PERIOD: int = Field(default=60)[m
+  [m
+[32m +       # Add these:[m
+[32m +    SERVICENOW_INSTANCE_URL: str[m
+[32m +    SERVICENOW_USERNAME: str[m
+[32m +    SERVICENOW_PASSWORD: str[m
+[32m +    OPENAI_API_KEY: str[m
+[32m +    SSH_PRIVATE_KEY_PATH: str[m
+[32m +    SSH_USERNAME: str[m
+[32m +    SSH_PORT: int[m
+[32m +    SSH_TIMEOUT: int[m
+[32m +    ENABLE_REAL_SSH: bool[m
+[32m+ [m
+[32m++    [m
+[32m +    [m
+  # Global settings instance[m
+  settings = Settings()[m
+[1mdiff --cc backend/setup_backend.sh[m
+[1mindex 019c7ef,f25509e..0000000[m
+[1m--- a/backend/setup_backend.sh[m
+[1m+++ b/backend/setup_backend.sh[m
+[36m@@@ -124,7 -124,7 +124,11 @@@[m [mDEBUG=fals[m
+  SECRET_KEY=$(openssl rand -hex 32)[m
+  JWT_SECRET_KEY=$(openssl rand -hex 32)[m
+  DATABASE_URL=sqlite+aiosqlite:///./data/integraite.db[m
+[32m++<<<<<<< HEAD[m
+[32m +CORS_ORIGINS=["http://localhost:8000", "https://api.integraite.com", "https://www.integraite.com"][m
+[32m++=======[m
+[32m+ CORS_ORIGINS=["https://integraite.pro", "https://api.integraite.pro", "https://www.integraite.pro"][m
+[32m++>>>>>>> 9e65e9f2346a2a867c002daad6ec6697b1ed0a0f[m
+  EOL[m
+      fi[m
+      echo "⚠️  Please review and update .env file with your configuration"[m
+[1mdiff --git a/backend/app/api/v1/endpoints/incident_logs.json b/backend/app/api/v1/endpoints/incident_logs.json[m
+[1mindex d033c58..713f08b 100644[m
+[1m--- a/backend/app/api/v1/endpoints/incident_logs.json[m
+[1m+++ b/backend/app/api/v1/endpoints/incident_logs.json[m
+[36m@@ -94,5 +94,149 @@[m
+         }[m
+       }[m
+     ][m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m    "incident_id": "INC0010062",[m
+[32m+[m[32m    "start_time": "2025-11-06T13:21:28.144226",[m
+[32m+[m[32m    "last_updated": "2025-11-06T13:21:36.437523",[m
+[32m+[m[32m    "step_count": 6,[m
+[32m+[m[32m    "duration_seconds": 8.250902,[m
+[32m+[m[32m    "status": "COMPLETED",[m
+[32m+[m[32m    "logs": [[m
+[32m+[m[32m      {[m
+[32m+[m[32m        "step_number": 1,[m
+[32m+[m[32m        "timestamp": "2025-11-06T13:21:28.144226",[m
+[32m+[m[32m        "step_type": "INCIDENT_RECEIVED",[m
+[32m+[m[32m        "data": {[m
+[32m+[m[32m          "incident_description": "INC0010062: Tomcat is not running on 13.60.250.208",[m
+[32m+[m[32m          "timestamp": "2025-11-06T13:21:28.144226",[m
+[32m+[m[32m          "status": "STARTED"[m
+[32m+[m[32m        }[m
+[32m+[m[32m      },[m
+[32m+[m[32m      {[m
+[32m+[m[32m        "step_number": 2,[m
+[32m+[m[32m        "timestamp": "2025-11-06T13:21:32.252399",[m
+[32m+[m[32m        "step_type": "AGENT_RESPONSE",[m
+[32m+[m[32m        "data": {[m
+[32m+[m[32m          "message": "**STEP 1: OBSERVE**\n\n- **Incident ID**: INC0010062\n- **Issue**: Tomcat is not running\n- **Target Machine**: 13.60.250.208\n- **Service**: Apache Tomcat\n- **Environment**: Not specified\n\n**Telemetry and Diagnostic Data Needed**:\n1. Check the status of the Tomcat service.\n2. Review recent logs for any errors or warnings.\n3. Check system resources (CPU, memory, disk space).\n\nLet's start by checking the status of the Tomcat service on the target machine.",[m
+[32m+[m[32m          "type": "agent_thinking"[m
+[32m+[m[32m        }[m
+[32m+[m[32m      },[m
+[32m+[m[32m      {[m
+[32m+[m[32m        "step_number": 3,[m
+[32m+[m[32m        "timestamp": "2025-11-06T13:21:32.261565",[m
+[32m+[m[32m        "step_type": "TOOL_CALL",[m
+[32m+[m[32m        "data": {[m
+[32m+[m[32m          "tool_name": "execute_ssh_command",[m
+[32m+[m[32m          "arguments": {[m
+[32m+[m[32m            "ip_address": "13.60.250.208",[m
+[32m+[m[32m            "command": "systemctl status tomcat"[m
+[32m+[m[32m          },[m
+[32m+[m[32m          "type": "tool_execution"[m
+[32m+[m[32m        }[m
+[32m+[m[32m      },[m
+[32m+[m[32m      {[m
+[32m+[m[32m        "step_number": 4,[m
+[32m+[m[32m        "timestamp": "2025-11-06T13:21:32.302791",[m
+[32m+[m[32m        "step_type": "TOOL_RESULT",[m
+[32m+[m[32m        "data": {[m
+[32m+[m[32m          "tool_name": "execute_ssh_command",[m
+[32m+[m[32m          "result": "ERROR: SSH key file not found at /opt/integraite/backend/my-server-key.pem",[m
+[32m+[m[32m          "type": "tool_output"[m
+[32m+[m[32m        }[m
+[32m+[m[32m      },[m
+[32m+[m[32m      {[m
+[32m+[m[32m        "step_number": 5,[m
+[32m+[m[32m        "timestamp": "2025-11-06T13:21:36.378048",[m
+[32m+[m[32m        "step_type": "AGENT_RESPONSE",[m
+[32m+[m[32m        "data": {[m
+[32m+[m[32m          "message": "It seems there is an issue with accessing the SSH key file needed to connect to the server. This is a critical step to proceed with the diagnosis. \n\n**Immediate Actions**:\n1. Verify the location and permissions of the SSH key file.\n2. Ensure the correct SSH key is available and accessible for the connection.\n\nPlease address the SSH key file issue, and then we can continue with the diagnostic process. If you have access to the key or can provide the correct path, please let me know so we can proceed.",[m
+[32m+[m[32m          "type": "agent_thinking"[m
+[32m+[m[32m        }[m
+[32m+[m[32m      },[m
+[32m+[m[32m      {[m
+[32m+[m[32m        "step_number": 6,[m
+[32m+[m[32m        "timestamp": "2025-11-06T13:21:36.395128",[m
+[32m+[m[32m        "step_type": "INCIDENT_COMPLETED",[m
+[32m+[m[32m        "data": {[m
+[32m+[m[32m          "status": "COMPLETED",[m
+[32m+[m[32m          "summary": "Incident resolution workflow finished",[m
+[32m+[m[32m          "total_steps": 5,[m
+[32m+[m[32m          "duration_seconds": 8.233822[m
+[32m+[m[32m        }[m
+[32m+[m[32m      }[m
+[32m+[m[32m    ][m
+[32m+[m[32m  },[m
+[32m+[m[32m  {[m
+[32m+[m[32m    "incident_id": "INC0010063",[m
+[32m+[m[32m    "start_time": "2025-11-06T16:47:48.470584",[m
+[32m+[m[32m    "last_updated": "2025-11-06T16:47:55.591341",[m
+[32m+[m[32m    "step_count": 6,[m
+[32m+[m[32m    "duration_seconds": 7.069912,[m
+[32m+[m[32m    "status": "COMPLETED",[m
+[32m+[m[32m    "logs": [[m
+[32m+[m[32m      {[m
+[32m+[m[32m        "step_number": 1,[m
+[32m+[m[32m        "timestamp": "2025-11-06T16:47:48.470584",[m
+[32m+[m[32m        "step_type": "INCIDENT_RECEIVED",[m
+[32m+[m[32m        "data": {[m
+[32m+[m
