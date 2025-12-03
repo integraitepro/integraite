@@ -230,7 +230,7 @@ export function AgentCreationModal({
                 <Label htmlFor="name">Agent Name</Label>
                 <Input
                   id="name"
-                  placeholder="e.g., Production SRE Agent"
+                  placeholder="e.g., Production Integraite Agent"
                   value={config.name}
                   onChange={(e) => setConfig(prev => ({ ...prev, name: e.target.value }))}
                 />

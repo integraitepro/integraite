@@ -1,10 +1,10 @@
-# 🤖 Autonomous SRE Agent System
+# 🤖 Autonomous Integraite Agent System
 
 This document describes the autonomous Self-Healing SRE (Site Reliability Engineering) Agent system that can automatically diagnose and resolve incidents from ServiceNow webhooks.
 
 ## 🏗️ Architecture Overview
 
-The SRE Agent system consists of several key components:
+The Integraite Agent system consists of several key components:
 
 ### Core Components
 
@@ -13,7 +13,7 @@ The SRE Agent system consists of several key components:
    - Validates incoming payloads
    - Triggers autonomous agent execution
 
-2. **Self-Healing SRE Agent** (`app/services/self_healing_sre_agent.py`)
+2. **Self-Healing Integraite Agent** (`app/services/self_healing_sre_agent.py`)
    - LangGraph-powered autonomous workflow
    - ChatOpenAI integration for intelligent reasoning
    - SSH command execution for system remediation
@@ -113,7 +113,7 @@ Trigger autonomous incident resolution from ServiceNow webhook:
 Response:
 ```json
 {
-  "message": "SRE Agent triggered successfully",
+  "message": "Integraite Agent triggered successfully",
   "execution_id": 123,
   "incident_number": "INC0010001",
   "status": "running"
@@ -266,7 +266,7 @@ export LOG_LEVEL="DEBUG"  # DEBUG, INFO, WARNING, ERROR
 ### Production Deployment
 
 1. **SSH Key Management**: Use secure key storage (HashiCorp Vault, AWS Secrets Manager)
-2. **Network Security**: Restrict SSH access to SRE agent systems only
+2. **Network Security**: Restrict SSH access to Integraite Agent systems only
 3. **Audit Logging**: All commands and actions are logged for compliance
 4. **Access Control**: Implement proper API authentication and authorization
 5. **Secret Management**: Never commit SSH keys or passwords to version control
@@ -337,4 +337,4 @@ The autonomous agent learns and improves through:
 
 ---
 
-The Autonomous SRE Agent represents a significant advancement in automated incident response, providing intelligent, traceable, and safe resolution of common infrastructure issues while maintaining comprehensive audit trails for compliance and continuous improvement.
+The Autonomous Integraite Agent represents a significant advancement in automated incident response, providing intelligent, traceable, and safe resolution of common infrastructure issues while maintaining comprehensive audit trails for compliance and continuous improvement.

@@ -558,7 +558,7 @@ async def list_incidents(
                     status=sn_status,
                     category=sn_incident.get("category", "Unknown"),
                     impact=f"Customer Impact: {sn_incident.get('customer_impact')}" if sn_incident.get('customer_impact') else "No Impact",
-                    assigned_agent=f"SRE Agent {random.randint(1, 5)}",
+                    assigned_agent=f"Integraite Agent {random.randint(1, 5)}",
                     agents_involved=agents_involved,
                     confidence=confidence,
                     estimated_resolution=estimated_resolution,
@@ -791,12 +791,12 @@ async def get_incident_detail(
     
     # If we have SRE execution data, use it to enhance the response
     if sre_execution:
-        # Replace or supplement demo agents with real SRE agents
+        # Replace or supplement demo agents with real Integraite Agents
         if sre_execution.agents:
-            # Convert SRE agents to AgentExecutionResponse format
+            # Convert Integraite Agents to AgentExecutionResponse format
             for sre_agent in sre_execution.agents:
                 active_agents.append(AgentExecutionResponse(
-                    id=0,  # Temporary ID for SRE agent
+                    id=0,  # Temporary ID for Integraite Agent
                     agent_id=sre_agent.id,
                     agent_name=sre_agent.name,
                     agent_type=sre_agent.type,
@@ -977,7 +977,7 @@ async def convert_servicenow_to_detail_response(sn_incident_data: Dict[str, Any]
             entry_type="analysis",
             title="Analysis Started",
             description="Automated analysis initiated for incident resolution",
-            source="SRE Agent",
+            source="Integraite Agent",
             occurred_at=last_update.isoformat(),
             created_at=last_update.isoformat(),
             entry_metadata={}
@@ -989,7 +989,7 @@ async def convert_servicenow_to_detail_response(sn_incident_data: Dict[str, Any]
         AgentExecutionResponse(
             id=1,
             agent_id="sre-agent-primary",
-            agent_name="Primary SRE Agent",
+            agent_name="Primary Integraite Agent",
             agent_type="Incident Resolution",
             role="Lead Investigator",
             status="in_progress",
@@ -1082,7 +1082,7 @@ async def convert_servicenow_to_detail_response(sn_incident_data: Dict[str, Any]
     sre_provenance = sre_execution.provenance if sre_execution else []
     
     # Initialize default values
-    assigned_agent = "Primary SRE Agent"
+    assigned_agent = "Primary Integraite Agent"
     agents_involved = len(active_agents)
     confidence = active_agents[0].confidence if active_agents else 85
     resolution_summary = sn_incident_data.get("resolution_summary")
@@ -1091,11 +1091,11 @@ async def convert_servicenow_to_detail_response(sn_incident_data: Dict[str, Any]
     
     # Enhance active agents with SRE execution data
     if sre_execution and sre_execution.agents:
-        # Replace synthetic agents with real SRE agents
+        # Replace synthetic agents with real Integraite Agents
         active_agents = []
         for sre_agent in sre_execution.agents:
             active_agents.append(AgentExecutionResponse(
-                id=0,  # Temporary ID for SRE agent
+                id=0,  # Temporary ID for Integraite Agent
                 agent_id=sre_agent.id,
                 agent_name=sre_agent.name,
                 agent_type=sre_agent.type,

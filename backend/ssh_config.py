@@ -1,4 +1,4 @@
-# SRE Agent LLM-Powered Intelligence Configuration
+# Integraite Agent LLM-Powered Intelligence Configuration
 # This file contains LLM-powered intelligent analysis and command generation
 
 from typing import Dict, List, Optional, Any

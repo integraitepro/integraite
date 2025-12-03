@@ -6,7 +6,7 @@
 const getApiBaseUrl = () => {
   // Force production API for now
   // return 'https://api.integraite.pro/api/v1'
-  return 'http://localhost:8000/api/v1' 
+  return 'https://api.integraite.pro/api/v1' 
   
   // // 1. Use explicit environment variable if set
   // if (import.meta.env.VITE_API_URL) {
@@ -16,7 +16,7 @@ const getApiBaseUrl = () => {
   // // 2. Auto-detect based on mode
   // if (import.meta.env.DEV) {
   //   // Development mode - use localhost
-  //   return 'http://localhost:8000/api/v1'
+  //   return 'https://api.integraite.pro/api/v1'
   // } else {
   //   // Production mode - use live API
   //   return 'https://api.integraite.pro/api/v1'

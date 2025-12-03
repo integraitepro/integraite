@@ -1,5 +1,5 @@
 """
-SRE Execution service for fetching and processing SRE agent execution data
+SRE Execution service for fetching and processing Integraite Agent execution data
 """
 
 from typing import Optional, List, Dict, Any
@@ -156,7 +156,7 @@ class SREExecutionService:
                 agents.append(SREExecutionAgent(
                     id=f"sre-agent-{sre_execution.id}",
                     name=sre_execution.agent_name,
-                    type="SRE Agent",
+                    type="Integraite Agent",
                     role="Lead Investigator",
                     status=agent_status,
                     current_action=current_action,
@@ -260,7 +260,7 @@ class SREExecutionService:
             return SREExecutionSummary(
                 has_sre_execution=True,
                 execution_status=sre_execution.status,
-                agent_count=1,  # Currently one SRE agent per incident
+                agent_count=1,  # Currently one Integraite Agent per incident
                 progress=progress,
                 confidence=int(avg_confidence) if avg_confidence else None,
                 current_action=current_action,

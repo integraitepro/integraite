@@ -109,7 +109,7 @@ class SREExecutionAgent(BaseModel):
     """Agent information from SRE execution"""
     id: str
     name: str
-    type: str = "SRE Agent"
+    type: str = "Integraite Agent"
     role: str = "Lead Investigator"
     status: str
     current_action: Optional[str] = None

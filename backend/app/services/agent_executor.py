@@ -1,5 +1,5 @@
 """
-Templated SRE Agent System using LangGraph and Database Configuration
+Templated Integraite Agent System using LangGraph and Database Configuration
 """
 
 import os
@@ -31,7 +31,7 @@ from app.models.incident import Incident
 
 
 class DatabaseSREAgent:
-    """Database-configured SRE Agent powered by LangGraph"""
+    """Database-configured Integraite Agent powered by LangGraph"""
     
     def __init__(self, agent_id: int, db: AsyncSession):
         self.agent_id = agent_id

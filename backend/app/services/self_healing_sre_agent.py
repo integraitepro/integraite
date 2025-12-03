@@ -1,5 +1,5 @@
 """
-Self-Healing SRE Agent with database integration for real-time tracking
+Self-Healing Integraite Agent with database integration for real-time tracking
 """
 
 import asyncio
@@ -45,7 +45,7 @@ logger = logging.getLogger(__name__)
 
 
 class SREAgentState:
-    """State management for the SRE agent workflow"""
+    """State management for the Integraite Agent workflow"""
     
     def __init__(self):
         self.incident_number: str = ""
@@ -91,7 +91,7 @@ class SREAgentState:
 
 #!/usr/bin/env python3
 """
-Self-Healing SRE Agent using LangGraph and Paramiko
+Self-Healing Integraite Agent using LangGraph and Paramiko
 
 This agent resolves IT incidents by connecting to EC2 instances via SSH
 and executing diagnostic and remediation commands on the fly.
@@ -447,7 +447,7 @@ def close_servicenow_incident(incident_number: str, resolution_summary: str, clo
             "close_notes": resolution_summary,
             "resolved_by": snow_username,
             "resolved_at": "javascript:gs.nowDateTime()",
-            "work_notes": f"Incident resolved by SRE Agent: {resolution_summary}"
+            "work_notes": f"Incident resolved by Integraite Agent: {resolution_summary}"
         }
         
         # Add resolution code with different possible field names
@@ -546,7 +546,7 @@ INCIDENT LIFECYCLE:
 - Verification: Service health confirmed
 - Status: CLOSED
 
-This incident has been automatically resolved and closed by the SRE Agent.
+This incident has been automatically resolved and closed by the Integraite Agent.
 No further action required.
         """
         
@@ -563,7 +563,7 @@ No further action required.
 
 
 class SREAgent:
-    """Self-Healing SRE Agent powered by LangGraph"""
+    """Self-Healing Integraite Agent powered by LangGraph"""
     
     def __init__(self, log_file_path: str = "app/api/v1/endpoints/incident_logs.json", verbose_logging: bool = False):
         # Initialize incident logger

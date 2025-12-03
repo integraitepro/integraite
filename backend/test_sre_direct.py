@@ -8,7 +8,7 @@ import os
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 async def test_sre_agent_processing():
-    """Test SRE agent processing directly"""
+    """Test Integraite Agent processing directly"""
     
     # Import here to avoid circular imports
     from app.core.database import get_db
@@ -33,16 +33,16 @@ async def test_sre_agent_processing():
         ]
     }
     
-    print("🤖 Testing SRE Agent processing directly...")
+    print("🤖 Testing Integraite Agent processing directly...")
     
     try:
         # Get database session
         async for db in get_db():
             print("📊 Database connection established")
             
-            # Create SRE agent
+            # Create Integraite Agent
             agent = SelfHealingSREAgent(db)
-            print(f"🎯 SRE Agent created: {agent.agent_name}")
+            print(f"🎯 Integraite Agent created: {agent.agent_name}")
             
             # Process the incident
             print("🚀 Starting incident processing...")

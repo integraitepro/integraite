@@ -1,5 +1,5 @@
 """
-SRE Agent API endpoint for triggering autonomous incident resolution
+Integraite Agent API endpoint for triggering autonomous incident resolution
 """
 
 from typing import Dict, Any, List, Optional
@@ -28,7 +28,7 @@ class ServiceNowIncidentPayload(BaseModel):
 
 
 class SREAgentTriggerResponse(BaseModel):
-    """Response from triggering the SRE agent"""
+    """Response from triggering the Integraite Agent"""
     message: str
     incident_number: str
     status: str
@@ -78,10 +78,10 @@ async def trigger_sre_agent(
     db: AsyncSession = Depends(get_db)
 ) -> SREAgentTriggerResponse:
     """
-    Trigger the Self-Healing SRE Agent for autonomous incident resolution
+    Trigger the Self-Healing Integraite Agent for autonomous incident resolution
     
     This endpoint receives ServiceNow incident data and triggers an autonomous
-    SRE agent that will:
+    Integraite Agent that will:
     1. Analyze the incident
     2. Generate hypotheses about root causes
     3. Execute diagnostic commands
@@ -118,7 +118,7 @@ async def trigger_sre_agent(
         if existing:
             if existing.status in ["running", "initiated"]:
                 return SREAgentTriggerResponse(
-                    message="SRE agent already processing this incident",
+                    message="Integraite Agent already processing this incident",
                     incident_number=incident_number,
                     status=existing.status,
                     execution_id=existing.id,
@@ -143,18 +143,18 @@ async def trigger_sre_agent(
                 )
                 
                 return SREAgentTriggerResponse(
-                    message="SRE agent triggered successfully (reprocessing)",
+                    message="Integraite Agent triggered successfully (reprocessing)",
                     incident_number=incident_number,
                     status="initiated",
                     execution_id=existing.id,
                     dashboard_url=f"/dashboard/incident/{incident_number}"
                 )
         
-        print("triggering sre agent for incident")
+        print("triggering Integraite Agent for incident")
         
-        logger.info(f"Triggering SRE agent for incident {incident_number}")
+        logger.info(f"Triggering Integraite Agent for incident {incident_number}")
         
-        # Create SRE agent and trigger processing in background
+        # Create Integraite Agent and trigger processing in background
         background_tasks.add_task(
             process_incident_with_agent,
             payload.dict()
@@ -187,7 +187,7 @@ async def trigger_sre_agent(
         await db.commit()
         
         return SREAgentTriggerResponse(
-            message="SRE agent triggered successfully",
+            message="Integraite Agent triggered successfully",
             incident_number=incident_number,
             status="initiated",
             execution_id=initial_execution.id,
@@ -197,10 +197,10 @@ async def trigger_sre_agent(
     except HTTPException:
         raise
     except Exception as e:
-        logger.error(f"Error triggering SRE agent: {e}")
+        logger.error(f"Error triggering Integraite Agent: {e}")
         raise HTTPException(
             status_code=500,
-            detail=f"Failed to trigger SRE agent: {str(e)}"
+            detail=f"Failed to trigger Integraite Agent: {str(e)}"
         )
 
 
@@ -210,7 +210,7 @@ async def get_execution_details(
     db: AsyncSession = Depends(get_db)
 ) -> SREExecutionDetailResponse:
     """
-    Get detailed information about an SRE agent execution
+    Get detailed information about an Integraite Agent execution
     including timeline, hypotheses, verifications, and evidence
     """
     
@@ -349,7 +349,7 @@ async def get_execution_status(
     db: AsyncSession = Depends(get_db)
 ) -> SREExecutionStatusResponse:
     """
-    Get the current status of an SRE agent execution
+    Get the current status of an Integraite Agent execution
     (Lightweight endpoint for real-time dashboard polling)
     """
     
@@ -399,7 +399,7 @@ async def get_incident_executions(
     db: AsyncSession = Depends(get_db)
 ) -> List[SREExecutionStatusResponse]:
     """
-    Get all SRE agent executions for a specific incident number
+    Get all Integraite Agent executions for a specific incident number
     """
     
     try:
@@ -436,11 +436,11 @@ async def get_incident_executions(
 
 async def process_incident_with_agent(servicenow_payload: Dict[str, Any]):
     """
-    Background task to process incident with LangGraph SRE agent
+    Background task to process incident with LangGraph Integraite Agent
     """
     
     try:
-        # Import the LangGraph SRE agent components
+        # Import the LangGraph Integraite Agent components
         import os
         import asyncio
         from typing import Dict, Any, List
@@ -567,7 +567,7 @@ async def process_incident_with_agent(servicenow_payload: Dict[str, Any]):
                     logger.error(f"Failed to close incident: {e}")
                     return f"ERROR: Failed to close incident: {str(e)}"
             
-            # Initialize LangGraph SRE Agent
+            # Initialize LangGraph Integraite Agent
             llm = ChatOpenAI(
                 model="gpt-4o",
                 temperature=0,
@@ -637,7 +637,7 @@ Please analyze this incident and take appropriate action to resolve it.
 """
             
             # Run the agent
-            logger.info(f"Starting LangGraph SRE agent for incident {incident_number}")
+            logger.info(f"Starting LangGraph Integraite Agent for incident {incident_number}")
             
             # Execute the workflow
             result = await asyncio.create_task(
@@ -651,10 +651,10 @@ Please analyze this incident and take appropriate action to resolve it.
             
             await db_session.commit()
             
-            logger.info(f"LangGraph SRE agent completed processing for incident {incident_number}")
+            logger.info(f"LangGraph Integraite Agent completed processing for incident {incident_number}")
             
     except Exception as e:
-        logger.error(f"Error in LangGraph SRE agent processing: {e}")
+        logger.error(f"Error in LangGraph Integraite Agent processing: {e}")
         import traceback
         logger.error(f"Traceback: {traceback.format_exc()}")
         

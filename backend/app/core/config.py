@@ -47,7 +47,7 @@ class Settings(BaseSettings):
     # AI/LLM APIs
     OPENAI_API_KEY: Optional[str] = Field(default=None)
     
-    # SSH Configuration for SRE Agent
+    # SSH Configuration for Integraite Agent
     SSH_PRIVATE_KEY_PATH: Optional[str] = Field(default=None)
     SSH_USERNAME: str = Field(default="sre-agent")
     SSH_PORT: int = Field(default=22)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Test script for SRE Agent ServiceNow webhook endpoint
+Test script for Integraite Agent ServiceNow webhook endpoint
 Tests the complete workflow from ServiceNow webhook to autonomous incident resolution
 """
 
@@ -14,7 +14,7 @@ from typing import Dict, Any
 TEST_SCENARIOS_SIMPLE ={
             "number": "INC0010045",
             "short_description": "Tomcat is not running on 13.60.250.208",
-            "description": "Test incident for SRE agent",
+            "description": "Test incident for Integraite Agent",
             "priority": "3",
             "category": "software",
             "u_ip_address": "13.60.250.208",
@@ -142,8 +142,8 @@ AUTH_HEADERS = {
 }
 
 async def test_sre_agent_workflow():
-    """Test the complete LLM-powered SRE agent workflow"""
-    print("🤖 Testing LLM-Powered SRE Agent Autonomous Incident Resolution")
+    """Test the complete LLM-powered Integraite Agent workflow"""
+    print("🤖 Testing LLM-Powered Integraite Agent Autonomous Incident Resolution")
     print("=" * 75)
     
     # Get the incident from the ServiceNow payload
@@ -157,8 +157,8 @@ async def test_sre_agent_workflow():
     print()
     
     async with httpx.AsyncClient() as client:
-        # 1. Trigger the LLM-powered SRE agent
-        print("📡 Step 1: Triggering LLM-Powered SRE Agent with ServiceNow webhook...")
+        # 1. Trigger the LLM-powered Integraite Agent
+        print("📡 Step 1: Triggering LLM-Powered Integraite Agent with ServiceNow webhook...")
         
         # Wrap the incident data in the ServiceNow format
         servicenow_payload = TEST_SCENARIOS
@@ -182,14 +182,14 @@ async def test_sre_agent_workflow():
         
 
         
-        print(f"\n🎯 SRE Agent execution monitoring completed")
+        print(f"\n🎯 Integraite Agent execution monitoring completed")
         print(f"Incident: {incident['number']} - {incident['short_description']}")
 
 
 
 async def main():
     """Main test function"""
-    print("🧪 Intelligent SRE Agent End-to-End Test Suite")
+    print("🧪 Intelligent Integraite Agent End-to-End Test Suite")
     print("=" * 55)
     
     
@@ -203,7 +203,7 @@ async def main():
     
     # Run the test
     try:
-        print("🚀 Running SRE Agent Test: Tomcat Service Down")
+        print("🚀 Running Integraite Agent Test: Tomcat Service Down")
         await test_sre_agent_workflow()
         
         print("\n" + "=" * 55)
@@ -214,7 +214,7 @@ async def main():
     except Exception as e:
         print(f"\n❌ Test failed: {e}")
     
-    print("\n🎉 Intelligent SRE Agent tests completed!")
+    print("\n🎉 Intelligent Integraite Agent tests completed!")
     print("💡 The agent now intelligently detects services and issues from incident descriptions")
     print("🔧 Commands are generated dynamically based on detected context")
     print("🔑 SSH configuration is managed through environment variables")

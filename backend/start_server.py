@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Startup script for Integraite Backend with SRE Agent
+Startup script for Integraite Backend with Integraite Agent
 Installs dependencies and starts the server
 """
 
@@ -26,7 +26,7 @@ def run_command(command, description):
 
 def main():
     """Main startup function"""
-    logger.info("🚀 Starting Integraite Backend with SRE Agent")
+    logger.info("🚀 Starting Integraite Backend with Integraite Agent")
     
     # Change to backend directory
     backend_dir = os.path.dirname(os.path.abspath(__file__))
@@ -63,14 +63,14 @@ def main():
     
     if missing_vars:
         logger.warning(f"⚠️ Missing environment variables: {', '.join(missing_vars)}")
-        logger.warning("The SRE agent may not function properly without these variables")
+        logger.warning("The Integraite Agent may not function properly without these variables")
         logger.info("Set them in your environment or .env file")
     
     # Start the server
     logger.info("🌐 Starting FastAPI server...")
     logger.info("Access the API at: https://api.integraite.pro")
     logger.info("API docs available at: https://api.integraite.pro/docs")
-    logger.info("SRE Agent webhook: https://api.integraite.pro/api/v1/incident/trigger-agent")
+    logger.info("Integraite Agent webhook: https://api.integraite.pro/api/v1/incident/trigger-agent")
     logger.info("")
     logger.info("Press Ctrl+C to stop the server")
     

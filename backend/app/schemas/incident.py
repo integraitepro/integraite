@@ -177,7 +177,7 @@ class IncidentDetailResponse(BaseModel):
     executions: List[IncidentExecutionResponse] = []
     current_progress: float = 0.0  # Overall execution progress
     
-    # SRE Execution data (real data from SRE agent)
+    # SRE Execution data (real data from Integraite Agent)
     sre_execution: Optional[SREIncidentExecutionResponse] = None
     sre_timeline: List[SRETimelineEntryResponse] = []
     sre_hypotheses: List[SREHypothesisResponse] = []

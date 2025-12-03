@@ -51,7 +51,7 @@ export const authService = {
     formData.append('username', credentials.email)
     formData.append('password', credentials.password)
 
-    const response = await fetch('http://localhost:8000/api/v1/auth/login', {
+    const response = await fetch('https://api.integraite.pro/api/v1/auth/login', {
       method: 'POST',
       body: formData,
     })
