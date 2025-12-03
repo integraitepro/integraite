@@ -12,7 +12,7 @@ from app.core.config import settings
 from app.core.init_db import init_database
 from app.api.v1.router import api_router
 from app.api.v1.endpoints.incidents import router as incidents_router
-
+# test
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
