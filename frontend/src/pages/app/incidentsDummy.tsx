@@ -75,7 +75,7 @@ export function IncidentsDummyPage() {
     const interval = setInterval(async () => {
       try {
         const res = await fetch(
-          "http://localhost:8000/webhook/servicenow/latest"
+          "https://api.integraite.pro/webhook/servicenow/latest"
         );
         if (res.ok) {
           const json = await res.json();

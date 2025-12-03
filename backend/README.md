@@ -43,8 +43,8 @@ uvicorn app.main:app --reload
 
 ## API Documentation
 
-- Swagger UI: http://localhost:8000/docs
-- ReDoc: http://localhost:8000/redoc
+- Swagger UI: https://api.integraite.pro/docs
+- ReDoc: https://api.integraite.pro/redoc
 
 ## Development
 

@@ -132,7 +132,7 @@ sudo journalctl -u integraite-backend -f
 ### Check if backend is running
 ```bash
 ./run_backend.sh status
-curl http://localhost:8000/health
+curl https://api.integraite.pro/health
 ```
 
 ### View logs
@@ -203,7 +203,7 @@ If you're using Nginx as reverse proxy:
 Example Nginx location block:
 ```nginx
 location / {
-    proxy_pass http://localhost:8000;
+    proxy_pass https://api.integraite.pro;
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;

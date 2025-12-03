@@ -68,9 +68,9 @@ def main():
     
     # Start the server
     logger.info("🌐 Starting FastAPI server...")
-    logger.info("Access the API at: http://localhost:8000")
-    logger.info("API docs available at: http://localhost:8000/docs")
-    logger.info("SRE Agent webhook: http://localhost:8000/api/v1/incident/trigger-agent")
+    logger.info("Access the API at: https://api.integraite.pro")
+    logger.info("API docs available at: https://api.integraite.pro/docs")
+    logger.info("SRE Agent webhook: https://api.integraite.pro/api/v1/incident/trigger-agent")
     logger.info("")
     logger.info("Press Ctrl+C to stop the server")
     

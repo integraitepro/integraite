@@ -14,8 +14,8 @@ export const useIncidentStats = () => {
   return useQuery({
     queryKey: ['incident', 'stats'],
     queryFn: incidentsService.getIncidentStats,
-    refetchInterval: 30000, // Refetch every 30 seconds
-    staleTime: 10000, // Consider data stale after 10 seconds
+    refetchInterval: 2000, // Refetch every 2 seconds (real-time)
+    staleTime: 1000, // Consider data stale after 1 second
   })
 }
 
@@ -23,8 +23,8 @@ export const useIncidents = (query: IncidentListQuery = {}) => {
   return useQuery({
     queryKey: ['incidents', 'list', query],
     queryFn: () => incidentsService.getIncidents(query),
-    refetchInterval: 15000, // Refetch every 15 seconds
-    staleTime: 5000, // Consider data stale after 5 seconds
+    refetchInterval: 2000, // Refetch every 2 seconds (real-time)
+    staleTime: 1000, // Consider data stale after 1 second
   })
 }
 

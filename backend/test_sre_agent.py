@@ -130,7 +130,7 @@ TEST_SCENARIOS ={
         }
 
 # Base URL for the API (adjust as needed)
-BASE_URL = "http://localhost:8000"
+BASE_URL = "https://api.integraite.pro"
 
 # Authentication token
 AUTH_TOKEN = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzYW5kZWVwZGh1bmdhbmExMEBnbWFpbC5jb20iLCJleHAiOjE3NjE4NTgxMzZ9.Gs9shFuT2N3YgtsmMdVg5zTHlYI7TgTtL5p2cvZOvjY"

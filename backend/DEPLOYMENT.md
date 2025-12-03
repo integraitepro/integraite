@@ -67,10 +67,10 @@ chmod +x deploy.sh
 docker ps
 
 # Check health endpoint
-curl http://localhost:8000/health
+curl https://api.integraite.pro/health
 
 # View API documentation
-curl http://localhost:8000/docs
+curl https://api.integraite.pro/docs
 ```
 
 ## Deployment Methods
@@ -159,7 +159,7 @@ server {
     server_name yourdomain.com;
     
     location / {
-        proxy_pass http://localhost:8000;
+        proxy_pass https://api.integraite.pro;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -198,7 +198,7 @@ The application includes a health check endpoint:
 
 ```bash
 # Check health
-curl http://localhost:8000/health
+curl https://api.integraite.pro/health
 
 # Expected response:
 {

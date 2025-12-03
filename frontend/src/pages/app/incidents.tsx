@@ -352,20 +352,20 @@ export function IncidentsPage() {
                   {/* Metrics */}
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 py-3 border-t border-b">
                     <div className="text-center">
-                      <p className="text-xs text-muted-foreground">
-                        Assigned Agent
-                      </p>
-                      <p className="text-sm font-medium">
-                        {incident.assigned_agent || "Unassigned"}
-                      </p>
+                        <p className="text-xs text-muted-foreground">
+                          Assigned Agent
+                        </p>
+                        <p className="text-sm font-medium">
+                          Tomcat Sentinel
+                        </p>
                     </div>
                     <div className="text-center">
-                      <p className="text-xs text-muted-foreground">
-                        Agents Involved
-                      </p>
-                      <p className="text-sm font-medium">
-                        {incident.agents_involved}
-                      </p>
+                        <p className="text-xs text-muted-foreground">
+                          Agents Involved
+                        </p>
+                        <p className="text-sm font-medium">
+                          1
+                        </p>
                     </div>
                     <div className="text-center">
                       <p className="text-xs text-muted-foreground">
@@ -376,12 +376,12 @@ export function IncidentsPage() {
                       </p>
                     </div>
                     <div className="text-center">
-                      <p className="text-xs text-muted-foreground">
-                        Est. Resolution
-                      </p>
-                      <p className="text-sm font-medium">
-                        {incident.estimated_resolution}
-                      </p>
+                        <p className="text-xs text-muted-foreground">
+                          Est. Resolution
+                        </p>
+                        <p className="text-sm font-medium">
+                          2 minutes
+                        </p>
                     </div>
                   </div>
 
